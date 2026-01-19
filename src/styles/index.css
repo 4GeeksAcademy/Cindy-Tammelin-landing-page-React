@@ -1,11 +1,240 @@
-/* 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    padding-top: 60px;
+}
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
 
-*/
+.navegacion {
+    background: #343a40;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.contenedor-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px 10px;
+    z-index: 1001;
+}
+
+.seccion-principal {
+    background: #f8f9fa;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+.titulo-principal {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.texto-principal {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.boton-principal {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.seccion-tarjetas {
+    padding: 60px 0;
+}
+
+.contenedor-tarjetas {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.imagen-tarjeta {
+    height: 180px;
+    background: #6c757d;
+}
+
+
+
+.contenido-tarjeta {
+    padding: 20px;
+}
+
+.contenido-tarjeta h3 {
+    margin: 0 0 10px 0;
+}
+
+.contenido-tarjeta p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pie-tarjeta {
+    padding: 15px;
+    background: #f8f9fa;
+    border-top: 1px solid #ddd;
+}
+
+.boton-tarjeta {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pie-pagina {
+    background: #343a40;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.contenedor-pie {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    .contenedor-nav {
+        position: relative;
+    }
+    
+    .boton-menu {
+        display: block;
+    }
+    
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #343a40;
+        width: 200px;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        border-radius: 0 0 5px 5px;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .menu.active {
+        display: flex;
+        animation: slideDown 0.3s ease;
+    }
+    
+    .menu a {
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        transition: background-color 0.2s;
+    }
+    
+    .menu a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .menu a:last-child {
+        border-bottom: none;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .seccion-principal {
+        padding: 40px 0;
+    }
+    
+    .titulo-principal {
+        font-size: 28px;
+    }
+    
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo-principal {
+        font-size: 24px;
+    }
+    
+    .texto-principal {
+        font-size: 16px;
+    }
+}
